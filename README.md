@@ -47,6 +47,9 @@ The software is designed for pure hardware-related communication.
 Safety-relevant protective mechanisms are to be implemented independently in their environment
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) The UDP port of the event listener is reported to js-controller 8, which warns when a port is used twice; js-controller 8 no longer lists the port of the controllers as a TCP port used by the adapter
+
 ### 1.0.1 (2026-07-20)
 * Bugfix: Controller heartbeat crash when serial number passed as string to UHPPOTE API
 * Fixed i18n syntax error in Chinese translation (admin/words.js)
