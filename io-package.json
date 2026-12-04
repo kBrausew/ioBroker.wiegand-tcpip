@@ -123,6 +123,7 @@
     "readme": "https://github.com/kbrausew/iobroker.wiegand-tcpip/blob/master/README.md",
     "loglevel": "info",
     "mode": "daemon",
+    "declareUsedResources": true,
     "type": "hardware",
     "tier": 2,
     "compact": true,

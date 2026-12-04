@@ -11,6 +11,7 @@ const os = require("node:os");
 // @ts-expect-error -- ioBroker adapter-core JS/TS interop
 const ipaddr = require("ipaddr.js");
 const uapi = require("uhppoted");
+const { registerUsedResource } = require("./lib/usedResources");
 //const { stat } = require("node:fs");
 
 /**
@@ -153,6 +154,11 @@ class WiegandTcpip extends utils.Adapter {
       this.onUapiEvent.bind(this),
       this.onUapiError.bind(this),
     );
+    // the event listener is a UDP socket on bind:r_port
+    registerUsedResource(this, "udpPort", {
+      port: Number(lCFG.rPort),
+      bind: lCFG.lBind,
+    }).catch(() => {});
 
     await this.assureRun();
     this.heartbeat = this.setInterval(
